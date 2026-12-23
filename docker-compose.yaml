@@ -21,4 +21,5 @@ services:
       - ./usertable.sql:/docker-entrypoint-initdb.d/usertable.sql
       - mysql_data:/var/lib/mysql
 
-volumes: mysql_data
+volumes:
+  mysql_data:
