@@ -43,7 +43,7 @@
 					//echo $username,"<br>";
 					//echo $password;
 
-					$link = mysqli_connect("localhost", "root", "");
+					$link = mysqli_connect("db", "root", "root123");
 					if (mysqli_connect_errno()) {
     					printf("Connect failed: %s\n", mysqli_connect_error());
     					exit();
@@ -52,9 +52,10 @@
 					$results=mysqli_query($link,"select * from usertable where Username='$username' and Password='$password'") or die("failed to connect".mysqli_connect_error());
 					$row=mysqli_fetch_array($results);
 					if ($row['Username'] == $username && $row['Password'] == $password) {
-						header("location: http://localhost/project/home.php");
 						$_SESSION['username'] = $username;
 						$_SESSION['mes'] = "true";
+						header("Location: home.php");
+                        exit();
 					} 
 					else {
 					echo "Login failed";
@@ -81,6 +82,7 @@
 		<a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
 	</div>
 	<?php
+	    $error = [];
 		if(isset($_POST['signup']))
 		{
 			$usernameSub=$password1=$password2="";
@@ -90,7 +92,7 @@
 				$password1 = test_input($_POST['Password']);
 				$password2 = test_input($_POST['ConfirmPassword']);
 
-				$link = mysqli_connect("localhost", "root", "");
+				$link = mysqli_connect("db", "root", "root123");
 				if (mysqli_connect_errno()) {
     				printf("Connect failed: %s\n", mysqli_connect_error());
     				exit();
@@ -107,7 +109,8 @@
 				{
 					mysqli_select_db($link,"test_db");
 					$results=mysqli_query($link,"insert into usertable(Username,Password) values('$usernameSub','$password1')") or die("failed to connect".mysqli_connect_error());
-					header('localhost: http://localhost/project/login.php');
+					header("Location: home.php");
+                     exit();
 					echo "Data Stored" ;
 				}
 				mysqli_close($link);
